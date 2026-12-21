@@ -69,6 +69,15 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 .venv/bin/python -m pytest
 ```
 
+## 実装例: smabo-ros
+
+[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) は、同じしくみで作られた機能拡張の 1 つです。`ros` という名前で smabo-app のサーバーにつなぎ、smabo を ROS 2 で使えるようにします。大きな機能拡張を作るときの参考になります。
+
+| smabo-ros がしていること | 使っているトピック | コード |
+|---|---|---|
+| 接続とつなぎ直し、ROS 2 との受け渡し | センサーの値、`/cmd_vel`、`/joint_trajectory` など | [`hub_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/hub_bridge_node.py) |
+| ナビゲーション（Nav2）とアームの動作計画（MoveIt 2）を、LLM のツールにする | `/tools/list`・`/tools/call`・`/tools/result`・`/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
+
 ## 対応する版
 
 smabo のプロトコル 6（smabo-app 0.9.0 以上）。番号が違うと、つないだときに知らせます。

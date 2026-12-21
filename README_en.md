@@ -69,6 +69,15 @@ The tests need neither a server nor a robot.
 .venv/bin/python -m pytest
 ```
 
+## A real one: smabo-ros
+
+[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/README_en.md) is an extension built the same way. It connects to smabo-app's server under the name `ros` and brings smabo into ROS 2. Look at it when you build a larger extension.
+
+| What smabo-ros does | Topics it uses | Code |
+|---|---|---|
+| Connects, reconnects, and passes data to and from ROS 2 | sensor values, `/cmd_vel`, `/joint_trajectory` and others | [`hub_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/hub_bridge_node.py) |
+| Turns navigation (Nav2) and arm motion planning (MoveIt 2) into tools for the LLM | `/tools/list`, `/tools/call`, `/tools/result`, `/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
+
 ## Version
 
 smabo's protocol 6 (smabo-app 0.9.0 or later). The program tells you when the numbers differ.
