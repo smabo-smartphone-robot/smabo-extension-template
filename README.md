@@ -4,7 +4,7 @@
 
 スマホロボット smabo につなぐ、自分のプログラム（機能拡張）のテンプレートです。Python で書かれています。
 
-smabo-app の設定も、ビルドし直しも要りません。好きな名前でつなぐと、ロボットを動かす、センサーの値を読む、LLM のツールを足す、といったことができます。ROS 2 は使いません。
+smabo-app の設定も、ビルドし直しも要りません。つなぐだけで、ロボットを動かす、センサーの値を読む、LLM のツールを足す、といったことができます。ROS 2 は使いません。
 
 ## 使い方
 
@@ -44,7 +44,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 
 | 書くもの | 内容 |
 |---|---|
-| `name`・`version` | つなぐ名前（英数字・`-`・`_` の 32 文字まで）と版。smabo-web の「接続」に出る |
+| `name`・`version` | 名前（好きなもの）と版。smabo-web の「接続」に出る |
 | `subscribe` | 受け取るトピック |
 | `on_message` | 届いたときにすること |
 | `run` | 自分から送ること。つなぎ直すたびに、もう一度呼ばれる |
@@ -71,7 +71,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 
 ## 実装例: smabo-ros
 
-[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) は、同じしくみで作られた機能拡張の 1 つです。`ros` という名前で smabo-app のサーバーにつなぎ、smabo を ROS 2 で使えるようにします。大きな機能拡張を作るときの参考になります。
+[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) は、同じしくみで作られた機能拡張の 1 つです。smabo-app のサーバーにつなぎ、smabo を ROS 2 で使えるようにします。大きな機能拡張を作るときの参考になります。
 
 | smabo-ros がしていること | 使っているトピック | コード |
 |---|---|---|
@@ -80,7 +80,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 
 ## 対応する版
 
-smabo のプロトコル 6（smabo-app 0.9.0 以上）。番号が違うと、つないだときに知らせます。
+smabo のプロトコル 7（smabo-app 0.10.0 以上）。番号が違うと、つないだときに知らせます。
 
 ## ライセンス
 

@@ -8,12 +8,12 @@ import websockets
 
 # 見つからないときは、環境変数 SMABO_SERVER を ws://<スマホの IP アドレス>:9090 にする
 SERVER = os.environ.get("SMABO_SERVER", "ws://smabo-app.local:9090")
-PROTOCOL = 6  # smabo-protocol の番号
+PROTOCOL = 7  # smabo-protocol の番号
 RETRY_S = 3  # 切れたら、この秒数だけ待ってつなぎ直す
 
 
 class Program:
-    name = "my-program"  # つなぐパス。英数字・-・_ の 32 文字まで
+    name = "my-program"  # smabo-web の「接続」に出る名前
     version = "0.1.0"
     subscribe = []       # 受け取るトピック
 
@@ -46,7 +46,7 @@ class Program:
     async def _connected(self):
         for topic in {*self.subscribe, "/server/info"}:
             await self.ws.send(json.dumps({"op": "subscribe", "topic": topic}))
-        await self.send("/hello", {"protocol": PROTOCOL, "client": self.name, "version": self.version})
+        await self.send("/hello", {"client": self.name, "version": self.version, "protocol": PROTOCOL})
         print("つながりました")
         run = asyncio.create_task(self._run())
         try:
@@ -58,7 +58,7 @@ class Program:
     async def main(self, server=SERVER):
         while True:
             try:
-                async with websockets.connect(f"{server}/{self.name}", max_size=2**24) as self.ws:
+                async with websockets.connect(server, max_size=2**24) as self.ws:
                     await self._connected()
             except (OSError, websockets.WebSocketException) as e:
                 print("つながりません:", e)
