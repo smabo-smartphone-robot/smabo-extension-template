@@ -4,7 +4,7 @@
 
 A template for your own program (an extension) that connects to smabo, the smartphone robot. It is written in Python.
 
-Nothing has to be set up or rebuilt in smabo-app. Connect under any name you like, and your program can move the robot, read its sensors, or add tools for the LLM. ROS 2 is not needed.
+Nothing has to be set up or rebuilt in smabo-app. Just connect, and your program can move the robot, read its sensors, or add tools for the LLM. ROS 2 is not needed.
 
 ## Getting started
 
@@ -44,7 +44,7 @@ Change these four in `my_program.py`.
 
 | What | Meaning |
 |---|---|
-| `name`, `version` | The name to connect under (letters, digits, `-` and `_`, up to 32) and the version. smabo-web shows them in its connection panel |
+| `name`, `version` | The name (any you like) and the version. smabo-web shows them in its connection panel |
 | `subscribe` | Topics to receive |
 | `on_message` | What to do when one arrives |
 | `run` | What to send on your own. It is called again after each reconnect |
@@ -71,7 +71,7 @@ The tests need neither a server nor a robot.
 
 ## A real one: smabo-ros
 
-[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/README_en.md) is an extension built the same way. It connects to smabo-app's server under the name `ros` and brings smabo into ROS 2. Look at it when you build a larger extension.
+[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/README_en.md) is an extension built the same way. It connects to smabo-app's server and brings smabo into ROS 2. Look at it when you build a larger extension.
 
 | What smabo-ros does | Topics it uses | Code |
 |---|---|---|
@@ -80,7 +80,7 @@ The tests need neither a server nor a robot.
 
 ## Version
 
-smabo's protocol 6 (smabo-app 0.9.0 or later). The program tells you when the numbers differ.
+smabo's protocol 7 (smabo-app 0.10.0 or later). The program tells you when the numbers differ.
 
 ## License
 

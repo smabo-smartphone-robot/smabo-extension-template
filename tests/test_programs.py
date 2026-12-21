@@ -41,7 +41,6 @@ def play(program, *scenes):
 
         async def handler(ws):
             try:
-                assert ws.request.path == f"/{program.name}"
                 await left.pop(0)(Server(ws))
                 if not left:
                     done.set_result(None)
@@ -69,7 +68,7 @@ def quick(monkeypatch):
 def test_hello_and_reconnect():
     async def scene(server):
         hello = await server.next("/hello")
-        assert hello == {"protocol": 6, "client": "my-program", "version": "0.1.0"}
+        assert hello == {"client": "my-program", "version": "0.1.0", "protocol": 7}
         assert server.subscribed == {"/server/info", "/speech/say/result"}
         assert (await server.next("/speech/say"))["text"] == "こんにちは"
 
