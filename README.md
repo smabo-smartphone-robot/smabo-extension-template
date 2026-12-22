@@ -75,7 +75,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 
 | smabo-ros がしていること | 使っているトピック | コード |
 |---|---|---|
-| 接続とつなぎ直し、ROS 2 との受け渡し | センサーの値、`/cmd_vel`、`/joint_trajectory` など | [`hub_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/hub_bridge_node.py) |
+| 接続とつなぎ直し、ROS 2 との受け渡し | センサーの値、`/cmd_vel`、`/joint_trajectory` など | [`server_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/server_bridge_node.py) |
 | ナビゲーション（Nav2）とアームの動作計画（MoveIt 2）を、LLM のツールにする | `/tools/list`・`/tools/call`・`/tools/result`・`/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
 
 ## 対応する版
