@@ -75,7 +75,7 @@ The tests need neither a server nor a robot.
 
 | What smabo-ros does | Topics it uses | Code |
 |---|---|---|
-| Connects, reconnects, and passes data to and from ROS 2 | sensor values, `/cmd_vel`, `/joint_trajectory` and others | [`hub_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/hub_bridge_node.py) |
+| Connects, reconnects, and passes data to and from ROS 2 | sensor values, `/cmd_vel`, `/joint_trajectory` and others | [`server_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/server_bridge_node.py) |
 | Turns navigation (Nav2) and arm motion planning (MoveIt 2) into tools for the LLM | `/tools/list`, `/tools/call`, `/tools/result`, `/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
 
 ## Version
