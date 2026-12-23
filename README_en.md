@@ -58,6 +58,16 @@ The design document explains more: [外部のプログラムの作り方](https:
 - Keep sending `/cmd_vel` while driving, and send speed 0 at the end. The robot stops by itself when the commands stop coming.
 - No command has priority over another. Do not drive the robot at the same time as a person or another program.
 - The server has no authentication. Use it on a Wi-Fi network that only people you trust can join.
+- While `/emergency_stop` is true, the server hands on no `/cmd_vel`, `/joint_trajectory` or `/joint_command`. A program that drives its own motors directly should read `/emergency_stop` and stop. This is a stop in software, not a safety device.
+
+## Adding parts to the robot
+
+| What you add | Topic to send | What to do |
+|---|---|---|
+| A camera | `/cameras` | On connecting, send the camera's name and position. Answer with a photo on `/camera/snapshot/result` only when the `camera` of `/camera/snapshot` is your name |
+| Values such as a temperature | `/sensor_values` | Put your name in `device` and the names, values and units in `values`. Each value may go in a message of its own |
+| A battery | `/battery_state` | Put where the battery is (e.g. `base`) in `location`. `phone` is taken by the phone's battery |
+| The state of parts | `/diagnostics` | Send a part that does not work at level 1 (warning) or 2 (error). Send level 0 once it is fixed |
 
 ## Without a robot, and tests
 
@@ -81,7 +91,7 @@ The tests need neither a server nor a robot.
 
 ## Version
 
-smabo's protocol 7 (smabo-app 0.10.0 or later). The program tells you when the numbers differ.
+smabo's protocol 8 (smabo-app newer than 0.11.0). The program tells you when the numbers differ.
 
 ## License
 

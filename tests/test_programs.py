@@ -69,7 +69,7 @@ def quick(monkeypatch):
 def test_hello_and_reconnect():
     async def scene(server):
         hello = await server.next("/hello")
-        assert hello == {"client": "my-program", "version": "0.1.0", "protocol": 7}
+        assert hello == {"client": "my-program", "version": "0.1.0", "protocol": 8}
         assert server.subscribed == {"/server/info", "/speech/say/result"}
         assert (await server.next("/speech/say"))["text"] == "こんにちは"
 
