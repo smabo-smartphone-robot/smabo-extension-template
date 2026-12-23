@@ -35,6 +35,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 | `smabo_program.py` | 接続・トピックの申し込み・つなぎ直し。ふつうは変えない |
 | `go_forward.py` | 例: 位置を見ながら 30 cm 走る。**実行するとロボットが動きます** |
 | `temperature_tool.py` | 例: LLM が使えるツールを足す |
+| `photo_tool.py` | 例: ツールの結果に画像を付ける（手先のカメラなど、自分のカメラを持つとき） |
 | `speech_to_text.py` | 例: スマホの録音を受け取り、文字にして返す |
 | `tests/` | ロボットなしで動くテスト |
 
@@ -57,6 +58,16 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 - 走らせるときは `/cmd_vel` を送り続け、終わるときは速度 0 を送ります。途切れると、ロボットが自分で止まります。
 - 指令に優先順位はありません。人の操作やほかのプログラムと、同時に動かさないでください。
 - サーバーに認証はありません。信頼できる人だけが使う Wi-Fi で使ってください。
+- `/emergency_stop` が true の間は、サーバーが `/cmd_vel`・`/joint_trajectory`・`/joint_command` を配りません。自分のモーターを直接動かすプログラムは、`/emergency_stop` を受け取って止めてください。これはソフトウェアの停止で、安全装置ではありません。
+
+## ロボットに部品を足す
+
+| 足すもの | 送るトピック | すること |
+|---|---|---|
+| カメラ | `/cameras` | つないだときにカメラの名前と位置を送る。`/camera/snapshot` の `camera` が自分の名前のときだけ、`/camera/snapshot/result` で写真を返す |
+| 温度などの値 | `/sensor_values` | `device` に自分の名前、`values` に名前・値・単位を入れる。値ごとに別のメッセージで送ってもよい |
+| 電池 | `/battery_state` | `location` に電池の場所（例 `base`）を入れる。`phone` はスマホの電池に使われている |
+| 部品の状態 | `/diagnostics` | 動かない部品を、レベル 1（警告）か 2（エラー）で送る。直ったらレベル 0 を送る |
 
 ## 実機なしで試す・テスト
 
@@ -80,7 +91,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 
 ## 対応する版
 
-smabo のプロトコル 7（smabo-app 0.10.0 以上）。番号が違うと、つないだときに知らせます。
+smabo のプロトコル 8（0.11.0 より新しい smabo-app）。番号が違うと、つないだときに知らせます。
 
 ## ライセンス
 
