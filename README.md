@@ -35,6 +35,7 @@ SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_progra
 | `smabo_program.py` | 接続・トピックの申し込み・つなぎ直し。ふつうは変えない |
 | `go_forward.py` | 例: 位置を見ながら 30 cm 走る。**実行するとロボットが動きます** |
 | `temperature_tool.py` | 例: LLM が使えるツールを足す |
+| `photo_tool.py` | 例: ツールの結果に画像を付ける（手先のカメラなど、自分のカメラを持つとき） |
 | `speech_to_text.py` | 例: スマホの録音を受け取り、文字にして返す |
 | `tests/` | ロボットなしで動くテスト |
 

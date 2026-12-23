@@ -9,6 +9,7 @@ from websockets.asyncio.server import serve
 import smabo_program
 from go_forward import GoForward
 from my_program import MyProgram
+from photo_tool import PhotoTool
 from smabo_program import Program
 from speech_to_text import SpeechToText
 from temperature_tool import TemperatureTool
@@ -126,6 +127,17 @@ def test_tool():
         assert (await server.next("/tools/result"))["status"] == "aborted"
 
     play(TemperatureTool(), scene)
+
+
+def test_photo_tool():
+    async def scene(server):
+        assert [t["name"] for t in (await server.next("/tools/list"))["tools"]] == ["take_wrist_photo"]
+        await server.publish("/tools/call", {"id": "p", "name": "take_wrist_photo", "args": "{}"})
+        result = await server.next("/tools/result")
+        assert (result["id"], result["status"], result["image_mime"]) == ("p", "succeeded", "image/png")
+        assert base64.b64decode(result["image_data"]).startswith(b"\x89PNG")
+
+    play(PhotoTool(), scene)
 
 
 def test_speech_to_text():

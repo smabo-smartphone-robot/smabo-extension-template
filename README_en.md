@@ -35,6 +35,7 @@ SMABO_SERVER=ws://<phone's IP address>:9090 .venv/bin/python my_program.py
 | `smabo_program.py` | Connecting, subscribing and reconnecting. You usually leave it as it is |
 | `go_forward.py` | Example: drive 30 cm while watching the position. **Running it moves the robot** |
 | `temperature_tool.py` | Example: add a tool the LLM can use |
+| `photo_tool.py` | Example: send a picture with a tool's result (when the program has a camera of its own, such as one on the arm's hand) |
 | `speech_to_text.py` | Example: take the phone's recording and answer with its text |
 | `tests/` | Tests that need no robot |
 
