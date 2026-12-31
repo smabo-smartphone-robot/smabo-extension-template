@@ -1,98 +1,98 @@
 # smabo-extension-template
 
-*[English](./README_en.md) / 日本語*
+*English / [日本語](./README.ja.md)*
 
-スマホロボット smabo につなぐ、自分のプログラム（機能拡張）のテンプレートです。Python で書かれています。
+A template for your own program (an extension) that connects to smabo, the smartphone robot. It is written in Python.
 
-smabo-app の設定も、ビルドし直しも要りません。つなぐだけで、ロボットを動かす、センサーの値を読む、LLM のツールを足す、といったことができます。ROS 2 は使いません。
+Nothing has to be set up or rebuilt in smabo-app. Just connect, and your program can move the robot, read its sensors, or add tools for the LLM. ROS 2 is not needed.
 
-## 使い方
+## Getting started
 
-このページの「Use this template」から自分のリポジトリを作り、手元に置きます。Python 3.11 以上が要ります。
+Make your own repository with "Use this template" on this page, and clone it. You need Python 3.11 or later.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-スマホで smabo-app を開き、PC を同じ Wi-Fi につないで実行します。つながると、smabo が「こんにちは」と話します（読み上げの設定がオフのときは話さず、`tts_off` と表示されます）。
+Open smabo-app on the phone, put the PC on the same Wi-Fi, and run this. smabo says "こんにちは" (hello) once it is connected. If speech is turned off in the settings, it stays silent and `tts_off` is printed.
 
 ```bash
 .venv/bin/python my_program.py
 ```
 
-`smabo-app.local` が見つからないときは、スマホの IP アドレスを渡します。
+If `smabo-app.local` is not found, give the phone's IP address.
 
 ```bash
-SMABO_SERVER=ws://<スマホの IP アドレス>:9090 .venv/bin/python my_program.py
+SMABO_SERVER=ws://<phone's IP address>:9090 .venv/bin/python my_program.py
 ```
 
-## ファイル
+## Files
 
-| ファイル | 内容 |
+| File | What it is |
 |---|---|
-| `my_program.py` | **ここから書き始める** |
-| `smabo_program.py` | 接続・トピックの申し込み・つなぎ直し。ふつうは変えない |
-| `go_forward.py` | 例: 位置を見ながら 30 cm 走る。**実行するとロボットが動きます** |
-| `temperature_tool.py` | 例: LLM が使えるツールを足す |
-| `photo_tool.py` | 例: ツールの結果に画像を付ける（手先のカメラなど、自分のカメラを持つとき） |
-| `speech_to_text.py` | 例: スマホの録音を受け取り、文字にして返す |
-| `tests/` | ロボットなしで動くテスト |
+| `my_program.py` | **Start here** |
+| `smabo_program.py` | Connecting, subscribing and reconnecting. You usually leave it as it is |
+| `go_forward.py` | Example: drive 30 cm while watching the position. **Running it moves the robot** |
+| `temperature_tool.py` | Example: add a tool the LLM can use |
+| `photo_tool.py` | Example: send a picture with a tool's result (when the program has a camera of its own, such as one on the arm's hand) |
+| `speech_to_text.py` | Example: take the phone's recording and answer with its text |
+| `tests/` | Tests that need no robot |
 
-## 自分のプログラムにする
+## Make it yours
 
-`my_program.py` の次の 4 つを書き換えます。
+Change these four in `my_program.py`.
 
-| 書くもの | 内容 |
+| What | Meaning |
 |---|---|
-| `name`・`version` | 名前（好きなもの）と版。smabo-web の「接続」に出る |
-| `subscribe` | 受け取るトピック |
-| `on_message` | 届いたときにすること |
-| `run` | 自分から送ること。つなぎ直すたびに、もう一度呼ばれる |
+| `name`, `version` | The name (any you like) and the version. smabo-web shows them in its connection panel |
+| `subscribe` | Topics to receive |
+| `on_message` | What to do when one arrives |
+| `run` | What to send on your own. It is called again after each reconnect |
 
-トピックの一覧と形は、smabo-protocol の [TOPICS.md](https://github.com/smabo-smartphone-robot/smabo-protocol/blob/main/TOPICS.md) にあります。独自のトピックも送れます。
-くわしい説明は、設計書の「[外部のプログラムの作り方](https://smabo-smartphone-robot.github.io/architecture/design/external-programs/)」にあります。
+The topics and their formats are in smabo-protocol's [TOPICS.md](https://github.com/smabo-smartphone-robot/smabo-protocol/blob/main/TOPICS.md). You can send topics of your own, too.
+The design document explains more: [外部のプログラムの作り方](https://smabo-smartphone-robot.github.io/architecture/design/external-programs/) (Japanese).
 
-## 気をつけること
+## Keep in mind
 
-- 走らせるときは `/cmd_vel` を送り続け、終わるときは速度 0 を送ります。途切れると、ロボットが自分で止まります。
-- 指令に優先順位はありません。人の操作やほかのプログラムと、同時に動かさないでください。
-- サーバーに認証はありません。信頼できる人だけが使う Wi-Fi で使ってください。
-- `/emergency_stop` が true の間は、サーバーが `/cmd_vel`・`/joint_trajectory`・`/joint_command` を配りません。自分のモーターを直接動かすプログラムは、`/emergency_stop` を受け取って止めてください。これはソフトウェアの停止で、安全装置ではありません。
+- Keep sending `/cmd_vel` while driving, and send speed 0 at the end. The robot stops by itself when the commands stop coming.
+- No command has priority over another. Do not drive the robot at the same time as a person or another program.
+- The server has no authentication. Use it on a Wi-Fi network that only people you trust can join.
+- While `/emergency_stop` is true, the server hands on no `/cmd_vel`, `/joint_trajectory` or `/joint_command`. A program that drives its own motors directly should read `/emergency_stop` and stop. This is a stop in software, not a safety device.
 
-## ロボットに部品を足す
+## Adding parts to the robot
 
-| 足すもの | 送るトピック | すること |
+| What you add | Topic to send | What to do |
 |---|---|---|
-| カメラ | `/cameras` | つないだときにカメラの名前と位置を送る。`/camera/snapshot` の `camera` が自分の名前のときだけ、`/camera/snapshot/result` で写真を返す |
-| 温度などの値 | `/sensor_values` | `device` に自分の名前、`values` に名前・値・単位を入れる。値ごとに別のメッセージで送ってもよい |
-| 電池 | `/battery_state` | `location` に電池の場所（例 `base`）を入れる。`phone` はスマホの電池に使われている |
-| 部品の状態 | `/diagnostics` | 動かない部品を、レベル 1（警告）か 2（エラー）で送る。直ったらレベル 0 を送る |
+| A camera | `/cameras` | On connecting, send the camera's name and position. Answer with a photo on `/camera/snapshot/result` only when the `camera` of `/camera/snapshot` is your name |
+| Values such as a temperature | `/sensor_values` | Put your name in `device` and the names, values and units in `values`. Each value may go in a message of its own |
+| A battery | `/battery_state` | Put where the battery is (e.g. `base`) in `location`. `phone` is taken by the phone's battery |
+| The state of parts | `/diagnostics` | Send a part that does not work at level 1 (warning) or 2 (error). Send level 0 once it is fixed |
 
-## 実機なしで試す・テスト
+## Without a robot, and tests
 
-[smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim) の README のとおりに、PC でサーバーとシミュレータを動かし、`SMABO_SERVER=ws://localhost:9090` でつなぎます。
+Run the server and the simulator on a PC as [smabo-sim](https://github.com/smabo-smartphone-robot/smabo-sim)'s README describes, and connect with `SMABO_SERVER=ws://localhost:9090`.
 
-テストは、サーバーもロボットもなしで動きます。
+The tests need neither a server nor a robot.
 
 ```bash
 .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest
 ```
 
-## 実装例: smabo-ros
+## A real one: smabo-ros
 
-[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) は、同じしくみで作られた機能拡張の 1 つです。smabo-app のサーバーにつなぎ、smabo を ROS 2 で使えるようにします。大きな機能拡張を作るときの参考になります。
+[smabo-ros](https://github.com/smabo-smartphone-robot/smabo-ros) is an extension built the same way. It connects to smabo-app's server and brings smabo into ROS 2. Look at it when you build a larger extension.
 
-| smabo-ros がしていること | 使っているトピック | コード |
+| What smabo-ros does | Topics it uses | Code |
 |---|---|---|
-| 接続とつなぎ直し、ROS 2 との受け渡し | センサーの値、`/cmd_vel`、`/joint_trajectory` など | [`server_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/server_bridge_node.py) |
-| ナビゲーション（Nav2）とアームの動作計画（MoveIt 2）を、LLM のツールにする | `/tools/list`・`/tools/call`・`/tools/result`・`/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
+| Connects, reconnects, and passes data to and from ROS 2 | sensor values, `/cmd_vel`, `/joint_trajectory` and others | [`server_bridge_node.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros_bridge/smabo_ros_bridge/server_bridge_node.py) |
+| Turns navigation (Nav2) and arm motion planning (MoveIt 2) into tools for the LLM | `/tools/list`, `/tools/call`, `/tools/result`, `/tools/cancel` | [`llm_tools.py`](https://github.com/smabo-smartphone-robot/smabo-ros/blob/main/smabo_ros/smabo_ros/llm_tools.py) |
 
-## 対応する版
+## Version
 
-smabo のプロトコル 8（0.11.0 より新しい smabo-app）。番号が違うと、つないだときに知らせます。
+smabo's protocol 8 (smabo-app newer than 0.11.0). The program tells you when the numbers differ.
 
-## ライセンス
+## License
 
 [MIT](./LICENSE)
